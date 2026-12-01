@@ -1,0 +1,90 @@
+body {
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", Arial, sans-serif;
+  background-size: cover;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+}
+
+h1 {
+  color: goldenrod;
+}
+
+#message-el {
+  font-style: italic;
+}
+
+#counterGame {
+  background-color: #0e131d;
+  height: 100%;
+}
+#counterGame > * {
+  color: white;
+}
+
+.count-ctn {
+  padding: 3rem 0;
+  text-align: center;
+  border-radius: 10px;
+  background: var(--primary-blue);
+  font:
+    500 normal 10rem/10rem "Poppins",
+    sans-serif;
+  box-shadow:
+    10px 10px 30px #090c13,
+    -10px -10px 30px #090c13;
+}
+
+.btns-ctn,
+.change-count-ctn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.change-count-ctn {
+  margin-left: 1rem;
+  width: 5rem;
+}
+
+.btns-ctn {
+  margin-top: 2rem;
+  padding: 0.95em 1.5rem;
+  border-radius: 8px;
+  box-shadow: 10px 10px 30px #090c13;
+  background-color: rgba(23, 30, 41, 0.75);
+}
+
+.increase-btn-ctn {
+  padding-top: 0.2rem;
+}
+
+.decrease-btn-ctn {
+  padding-bottom: 0.2rem;
+}
+
+.increase-svg,
+.decrease-svg {
+  width: 1.5rem;
+  transition: all 300ms;
+}
+
+.increase-svg:hover,
+.decrease-svg:hover {
+  background-color: var(--vary-dark);
+}
+
+.reset-btn {
+  border: none;
+  font: inherit;
+  border-radius: 5px;
+  color: #fff;
+  padding: 0.5rem 2.5rem;
+  transition: background 300ms;
+  background: var(--primary-blue);
+}
+
+.reset-btn:hover {
+  background: #4141ff;
+}
