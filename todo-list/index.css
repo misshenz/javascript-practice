@@ -24,10 +24,16 @@ h1 {
 }
 
 #todoList {
-  width: fit-content;
+  width: 60%;
+  margin-top: 20px;
 }
 #todoList li {
   text-align: start;
+  margin-top: 10px;
+}
+
+#todoList button {
+  margin-left: 10px;
 }
 #addBtn {
   background-color: rgb(16, 100, 169);
