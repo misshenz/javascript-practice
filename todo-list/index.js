@@ -5,6 +5,13 @@ let todoList = document.getElementById("to-do");
 
 let myTask = [];
 
+let savedTask = localStorage.getItem("tasks");
+
+if (savedTask) {
+  myTask = JSON.parse(savedTask);
+  displayTask();
+}
+
 addBtn.addEventListener("click", function () {
   if (inputEl.value.trim() === "") {
     return;
@@ -13,6 +20,7 @@ addBtn.addEventListener("click", function () {
   myTask.push(inputEl.value);
   console.log(myTask);
   inputEl.value = "";
+  localStorage.setItem("tasks", JSON.stringify(myTask));
   displayTask();
 });
 
@@ -33,6 +41,7 @@ function displayTask() {
 
     deleteButton.addEventListener("click", function () {
       myTask.splice(i, 1);
+      localStorage.setItem("tasks", JSON.stringify(myTask));
       displayTask();
     });
 
@@ -43,5 +52,6 @@ function displayTask() {
 
 deleteBtn.addEventListener("click", function () {
   myTask = [];
+  localStorage.setItem("tasks", JSON.stringify(myTask));
   displayTask();
 });
