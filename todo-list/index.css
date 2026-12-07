@@ -1,48 +1,215 @@
-body {
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+* {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #f5f3ff, #e0f2fe);
+  padding: 30px 20px;
+  color: #1e293b;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.task-box {
+  width: 100%;
+  max-width: 600px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 15px 50px rgba(79, 70, 229, 0.1);
+}
+
+.task-box h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #1e293b;
+  margin-bottom: 30px;
   text-align: center;
-  font-family: "Permanent Marker", cursive;
-  /* background: linear-gradient(white, gray); */
-  height: 100vh;
-  color: #e98a1d;
 }
 
-h1 {
-  text-shadow: 0px 3px 0px black;
-  line-height: 24px;
-  transform: rotate(0deg);
+/* =========================
+   INPUT SECTION
+========================= */
+
+#input-el {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  outline: none;
+  font-size: 14px;
+  color: #334155;
+  background: #f8fafc;
+  transition: all 0.3s ease;
 }
 
-.todo-list {
-  margin: 30px auto;
+#input-el::placeholder {
+  color: #94a3b8;
 }
 
-#todo-el {
-  width: 60%;
-  padding: 4px 10px;
+#input-el:focus {
+  border-color: #818cf8;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.12);
 }
 
-#todoList {
-  width: 60%;
-  margin-top: 20px;
-}
-#todoList li {
-  text-align: start;
-  margin-top: 10px;
+/* =========================
+   MAIN BUTTONS
+========================= */
+
+.add-btn,
+.delete-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
 }
 
-#todoList button {
-  margin-left: 10px;
-}
-#addBtn {
-  background-color: rgb(16, 100, 169);
-  color: white;
-  padding: 5px 20px;
-  border: 0;
-  width: 10%;
+/* Add button */
+
+.add-btn {
+  background: #6366f1;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
 }
 
-#addBtn:hover {
-  background-color: rgb(19, 117, 197);
+.add-btn:hover {
+  background: #4f46e5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(99, 102, 241, 0.3);
+}
+
+/* Delete all button */
+
+.delete-btn {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.delete-btn:hover {
+  background: #ffe4e6;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   TASK LIST
+========================= */
+
+#to-do {
+  list-style: none;
+  margin-top: 28px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#to-do li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+  transition: all 0.3s ease;
+  overflow-wrap: anywhere;
+}
+
+#to-do li:hover {
+  background: #f5f3ff;
+  border-color: #c7d2fe;
+  transform: translateX(3px);
+}
+
+/* Individual delete button */
+
+#to-do li button {
+  flex-shrink: 0;
+  border: none;
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#to-do li button:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* =========================
+   BACK TO HOMEPAGE
+========================= */
+
+.task-box > a {
+  display: block;
+  margin-top: 28px !important;
+  font-size: 13px;
+  font-weight: 500;
+  color: #818cf8;
+  transition: color 0.3s ease;
+}
+
+.task-box > a:hover {
+  color: #4f46e5;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 576px) {
+  body {
+    padding: 15px;
+  }
+
+  .task-box {
+    padding: 25px 20px;
+    margin: 20px auto;
+    border-radius: 18px;
+  }
+
+  .task-box h1 {
+    font-size: 26px;
+  }
+
+  .task-box .d-flex {
+    flex-wrap: wrap;
+    gap: 10px !important;
+  }
+
+  #input-el {
+    flex-basis: 100%;
+  }
+
+  .add-btn,
+  .delete-btn {
+    flex: 1;
+  }
 }
