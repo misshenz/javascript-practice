@@ -17,16 +17,14 @@
   </head>
   <body>
     <div class="container">
-      <div class="todo-list">
-        <h1 class="text-center mb-2">My To-Do List</h1>
-        <div class="py-4">
-          <input type="text" placeholder="Enter your task" id="todo-el" />
-          <button id="addBtn">Add</button>
-          <div class="d-flex align-items-center justify-content-center">
-            <ul id="todoList"></ul>
-          </div>
+      <div class="task-box">
+        <h1>To do list</h1>
+        <div class="d-flex justify-content-center gap-4">
+          <input type="text" id="input-el" placeholder="Type things to do" />
+          <button class="add-btn" id="add-btn">Add Task</button>
+          <button class="delete-btn" id="delete-btn">Delete All</button>
         </div>
-
+        <ul id="to-do"></ul>
         <a href="../" class="text-center mt-2 text-decoration-none"
           >← Back to homepage</a
         >
